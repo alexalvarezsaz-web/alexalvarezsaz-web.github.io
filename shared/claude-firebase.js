@@ -26,7 +26,9 @@
         if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) auth.signInWithRedirect(p);
       });
     };
-    document.body.appendChild(bar);
+    // Firebase can answer before the page body exists (scripts load in <head>), so wait for it
+    if (document.body) document.body.appendChild(bar);
+    else document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(bar); });
   }
 
   // Firestore rejects arrays inside arrays, which the claude.ai db allowed: inner arrays are stored as {__arr: [...]}
